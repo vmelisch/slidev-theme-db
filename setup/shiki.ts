@@ -53,6 +53,9 @@ export const codeMarks = {
 //  - NULL, TRUE, FALSE and UNKNOWN are constants (the grammar knows only NULL,
 //    as a keyword, and reads `IS NOT NULL` as a single keyword: here the
 //    keyword part and the constant are told apart).
+//  - GROUPING SETS is a keyword (the grammar colours only the SETS), and a
+//    GROUPING on its own, as in an inline `GROUPING`, is a function name, as
+//    in `GROUPING(sector)`.
 //  - EXPLAIN, ANALYZE and MATERIALIZED are keywords (MATERIALIZED as in
 //    `WITH x AS NOT MATERIALIZED (…)`).
 //  - Common column names are plain text: the grammar's keyword list is
@@ -89,6 +92,8 @@ const SQL_RULES_FIRST = [
   },
   { match: `(?i:\\b(?:${CONSTANTS})\\b)`, name: 'constant.language.sql' },
   { match: '(?i:\\b(?:EXPLAIN|ANALYZE|MATERIALIZED)\\b)', name: 'keyword.other.sql' },
+  { match: '(?i:\\bGROUPING(?=\\s+SETS\\b))', name: 'keyword.other.sql' },
+  { match: '(?i:\\bGROUPING\\b)', name: 'support.function.sql' },
   { match: `(?i:\\b(?:${COLUMN_NAMES})(?=\\())`, name: 'support.function.sql' },
   // no name: plain text
   { match: `(?i:\\b(?:${COLUMN_NAMES})\\b)` },
